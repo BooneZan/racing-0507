@@ -1,0 +1,37 @@
+import React from 'react';
+import { AppProvider, useApp } from './AppContext';
+import Shell from './components/Shell';
+import HomeView from './components/views/HomeView';
+import RacesView from './components/views/RacesView';
+import FocusView from './components/views/FocusView';
+import CommunityView from './components/views/CommunityView';
+import GearView from './components/views/GearView';
+
+function AppContent() {
+  const { activeView } = useApp();
+
+  const renderView = () => {
+    switch (activeView) {
+      case 'home': return <HomeView />;
+      case 'races': return <RacesView />;
+      case 'focus': return <FocusView />;
+      case 'community': return <CommunityView />;
+      case 'gear': return <GearView />;
+      default: return <HomeView />;
+    }
+  };
+
+  return (
+    <Shell>
+      {renderView()}
+    </Shell>
+  );
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <AppContent />
+    </AppProvider>
+  );
+}
