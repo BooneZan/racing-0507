@@ -1,17 +1,17 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Home, Trophy, Users, Shield, Search, Bell, Menu, Zap } from 'lucide-react';
+import { Home, Trophy, Users, Shield, Bell } from 'lucide-react';
 import { useApp } from '../AppContext';
 
 export default function Shell({ children }: { children: React.ReactNode }) {
-  const { activeView, setActiveView, mainFocus, isSimMode, setIsSimMode } = useApp();
+  const { activeView, setActiveView } = useApp();
 
   const tabs = [
     { id: 'home', icon: Home, label: '首页' },
     { id: 'races', icon: Trophy, label: '赛事' },
-    { id: 'focus', icon: null, label: '专注' }, // Center placeholder
+    { id: 'focus', icon: null, label: '主关注' }, // Center placeholder
     { id: 'community', icon: Users, label: '社区' },
-    { id: 'gear', icon: Shield, label: '装备' },
+    { id: 'gear', icon: Shield, label: '模拟' },
   ];
 
   return (
@@ -25,20 +25,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </div>
         
         <div className="flex items-center gap-3">
-          <div className="flex bg-slate-100/80 rounded-full p-0.5 border border-slate-200">
-            <button 
-              onClick={() => setIsSimMode(false)}
-              className={`px-3 py-1 rounded-full text-[10px] font-bold transition-all ${!isSimMode ? 'bg-white text-racing-red shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
-            >
-              真实
-            </button>
-            <button 
-              onClick={() => setIsSimMode(true)}
-              className={`px-3 py-1 rounded-full text-[10px] font-bold transition-all ${isSimMode ? 'bg-white text-racing-red shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
-            >
-              模拟
-            </button>
-          </div>
           <div className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors border border-slate-200">
             <Bell className="w-4 h-4 text-slate-600" />
           </div>
@@ -71,18 +57,16 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 <button
                   key={tab.id}
                   onClick={() => setActiveView('focus')}
+                  aria-label="主关注"
                   className="flex flex-col items-center gap-1 w-12 pt-1 transition-all active:scale-90"
                 >
-                  <div className={`w-8 h-8 rounded-full overflow-hidden border transition-all ${isActive ? 'border-racing-red ring-2 ring-racing-red/20 scale-110' : 'border-slate-200'}`}>
+                  <div className={`h-5 flex items-center justify-center transition-all ${isActive ? 'scale-110' : ''}`}>
                     <img 
-                      src={mainFocus.image} 
-                      alt={mainFocus.name} 
-                      className="w-full h-full object-cover" 
+                      src="/ferrari-focus.svg"
+                      alt=""
+                      className="w-8 h-8 object-contain" 
                     />
                   </div>
-                  <span className={`text-[10px] font-bold transition-colors ${isActive ? 'text-racing-red' : 'text-slate-500'}`}>
-                   {mainFocus.name.split(' ')[0]}
-                  </span>
                   {isActive && (
                     <motion.div layoutId="tab-dot" className="w-1 h-1 rounded-full bg-racing-red mt-0.5 shadow-[0_0_8px_rgba(225,29,72,0.6)]" />
                   )}

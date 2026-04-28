@@ -72,6 +72,97 @@ export const MOCK_FOCUS_ENTITIES: RacingEntity[] = [
     championships: 7,
     recentRank: 'P3 (2023)',
     bio: 'Often cited as the greatest of all time, holds multiple records in F1 history.'
+  },
+  {
+    id: 'dr-verstappen',
+    seriesId: 'f1',
+    name: 'Max Verstappen',
+    image: 'https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&q=80&w=200',
+    color: '#0600EF',
+    type: 'DRIVER',
+    dob: '1997-09-30',
+    nationality: 'Dutch',
+    championships: 3,
+    recentRank: 'P1 (2023)',
+    bio: 'Red Bull lead driver known for high precision race pace and aggressive racecraft.'
+  },
+  {
+    id: 'dr-norris',
+    seriesId: 'f1',
+    name: 'Lando Norris',
+    image: 'https://images.unsplash.com/photo-1624396115567-33621980d28d?auto=format&fit=crop&q=80&w=200',
+    color: '#FF8700',
+    type: 'DRIVER',
+    dob: '1999-11-13',
+    nationality: 'British',
+    championships: 0,
+    recentRank: 'P2 (2023)',
+    bio: 'McLaren driver with strong qualifying speed and growing race-winning form.'
+  },
+  {
+    id: 'dr-piastri',
+    seriesId: 'f1',
+    name: 'Oscar Piastri',
+    image: 'https://images.unsplash.com/photo-1624396115567-33621980d28d?auto=format&fit=crop&q=80&w=200',
+    color: '#FF8700',
+    type: 'DRIVER',
+    dob: '2001-04-06',
+    nationality: 'Australian',
+    championships: 0,
+    recentRank: 'P4 (2023)',
+    bio: 'McLaren driver with calm race execution and a clean technical feedback style.'
+  },
+  {
+    id: 'wec-toyota',
+    seriesId: 'wec',
+    name: 'Toyota Gazoo Racing',
+    image: 'https://images.unsplash.com/photo-1547915707-146aa238805f?auto=format&fit=crop&q=80&w=200',
+    color: '#DC2626',
+    type: 'TEAM',
+    founded: '2012',
+    headquarters: 'Cologne, Germany',
+    championships: 5,
+    recentRank: 'P1 (WEC)',
+    bio: 'Factory endurance team with deep hybrid prototype experience.'
+  },
+  {
+    id: 'wec-ferrari',
+    seriesId: 'wec',
+    name: 'Ferrari AF Corse',
+    image: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&q=80&w=200',
+    color: '#EF3333',
+    type: 'TEAM',
+    founded: '2023',
+    headquarters: 'Maranello, Italy',
+    championships: 1,
+    recentRank: 'P2 (WEC)',
+    bio: 'Ferrari hypercar programme focused on Le Mans and WEC overall wins.'
+  },
+  {
+    id: 'fe-porsche',
+    seriesId: 'fe',
+    name: 'TAG Heuer Porsche FE',
+    image: 'https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?auto=format&fit=crop&q=80&w=200',
+    color: '#111827',
+    type: 'TEAM',
+    founded: '2019',
+    headquarters: 'Weissach, Germany',
+    championships: 0,
+    recentRank: 'P2 (FE)',
+    bio: 'Formula E works team known for efficient race energy management.'
+  },
+  {
+    id: 'motogp-ducati',
+    seriesId: 'motogp',
+    name: 'Ducati Lenovo Team',
+    image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&q=80&w=200',
+    color: '#B91C1C',
+    type: 'TEAM',
+    founded: '2003',
+    headquarters: 'Bologna, Italy',
+    championships: 3,
+    recentRank: 'P1 (MotoGP)',
+    bio: 'MotoGP factory team with a strong aero and power-unit development culture.'
   }
 ];
 

@@ -1,15 +1,31 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, Timer, Map, Layers, ChevronRight, Activity, BarChart3, Clock, Flag, Award, Settings, Search, Database, Globe, Users } from 'lucide-react';
-import { MOCK_RACES, MOCK_STANDINGS, MOCK_RACE_SERIES, MOCK_NEWS, MOCK_TEAMS } from '../../constants';
+import { MOCK_RACES, MOCK_STANDINGS, MOCK_RACE_SERIES, MOCK_NEWS, MOCK_TEAMS, MOCK_FOCUS_ENTITIES } from '../../constants';
+import { useApp } from '../../AppContext';
 
 export default function RacesView() {
   const [activeSeries, setActiveSeries] = useState('f1');
-  const [activeTab, setActiveTab] = useState<'schedule' | 'standings' | 'news' | 'data'>('schedule');
+  const [focusNotice, setFocusNotice] = useState('');
+  const { raceTab: activeTab, setRaceTab: setActiveTab, setMainFocus } = useApp();
   
   const liveRace = MOCK_RACES.find(r => r.status === 'LIVE' && r.seriesId === activeSeries);
   const filteredRaces = MOCK_RACES.filter(r => r.seriesId === activeSeries);
   const seriesInfo = MOCK_RACE_SERIES.find(s => s.id === activeSeries);
+
+  const setFocusEntity = (entityName: string, type: 'TEAM' | 'DRIVER') => {
+    const target = MOCK_FOCUS_ENTITIES.find(entity => {
+      const entityNameLower = entity.name.toLowerCase();
+      const sourceNameLower = entityName.toLowerCase();
+      return entity.seriesId === activeSeries &&
+        entity.type === type &&
+        (entityNameLower.includes(sourceNameLower) || sourceNameLower.includes(entityNameLower) || entityNameLower.split(' ').some(part => part.length > 2 && sourceNameLower.includes(part)));
+    });
+
+    if (!target) return;
+    setMainFocus(target);
+    setFocusNotice(`${target.name} 已设为主关注`);
+  };
 
   return (
     <div className="space-y-6 pb-12">
@@ -124,6 +140,19 @@ export default function RacesView() {
         ))}
       </div>
 
+      {focusNotice && (
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex items-center justify-between px-4 py-3 rounded-2xl bg-racing-red/5 border border-racing-red/10"
+        >
+          <span className="text-[11px] font-black text-racing-red tracking-wide">{focusNotice}</span>
+          <button onClick={() => setFocusNotice('')} className="text-[10px] font-bold text-slate-400">
+            知道了
+          </button>
+        </motion.div>
+      )}
+
       <AnimatePresence mode="wait">
         <motion.div 
           key={activeTab + activeSeries}
@@ -178,6 +207,12 @@ export default function RacesView() {
                     </div>
                     <div className="text-right">
                         <p className="text-[13px] font-black text-slate-900 mono-data">{entry.points} <span className="text-[9px] text-slate-400 font-sans uppercase">pts</span></p>
+                        <button
+                          onClick={() => setFocusEntity(entry.driver, 'DRIVER')}
+                          className="mt-1 text-[8px] font-black text-racing-red uppercase tracking-widest"
+                        >
+                          设为主关注
+                        </button>
                     </div>
                   </div>
                 );
@@ -257,7 +292,12 @@ export default function RacesView() {
                               <h4 className="text-xs font-bold text-slate-900">{team.name}</h4>
                               <p className="text-[9px] text-slate-500 mt-0.5">{team.base} · {team.championships}个冠军</p>
                            </div>
-                           <ChevronRight className="w-4 h-4 text-slate-300" />
+                           <button
+                             onClick={() => setFocusEntity(team.name, 'TEAM')}
+                             className="px-2 py-1 rounded-lg bg-racing-red/5 text-[8px] font-black text-racing-red uppercase tracking-widest"
+                           >
+                             关注
+                           </button>
                         </div>
                      ))}
                   </div>

@@ -5,6 +5,67 @@ import { useApp } from '../../AppContext';
 import { MOCK_FOCUS_ENTITIES, MOCK_RACE_SERIES } from '../../constants';
 import { RacingEntity } from '../../types';
 
+const focusPoints: Record<string, string> = {
+  'f1-ferrari': '217',
+  'f1-redbull': '303',
+  'f1-mclaren': '438',
+  'dr-leclerc': '217',
+  'dr-hamilton': '234',
+  'dr-verstappen': '303',
+  'dr-norris': '241',
+  'dr-piastri': '197',
+  'wec-toyota': '126',
+  'wec-ferrari': '118',
+  'fe-porsche': '156',
+  'motogp-ducati': '289',
+};
+
+function getFocusRank(entity: RacingEntity) {
+  return entity.recentRank?.match(/P\d+/)?.[0] || (entity.type === 'TEAM' ? 'TEAM' : 'P--');
+}
+
+function getFocusSeed(entity: RacingEntity) {
+  return entity.name.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || entity.id;
+}
+
+function getFocusStats(entity: RacingEntity) {
+  return [
+    { value: getFocusRank(entity), label: 'RANK', icon: Trophy, color: 'text-amber-500' },
+    { value: focusPoints[entity.id] || '--', label: 'PTS', icon: Star, color: 'text-blue-500' },
+    { value: entity.type === 'TEAM' ? entity.founded || '--' : String(entity.championships), label: entity.type === 'TEAM' ? 'SINCE' : 'TITLES', icon: Activity, color: 'text-racing-red' }
+  ];
+}
+
+function getFocusSocialItems(entity: RacingEntity) {
+  const seed = getFocusSeed(entity);
+  const targetLabel = entity.type === 'TEAM' ? '车队' : '车手';
+
+  return [
+    {
+      user: `${seed}_Update`,
+      text: `${entity.name} 专属关注区：只同步和这位${targetLabel}相关的新闻、临场动态与粉丝讨论。`,
+      time: '刚刚',
+      type: entity.type
+    },
+    {
+      user: `${seed}_Club`,
+      text: `${entity.name} 赛后评分正在升温，大家集中讨论节奏、策略窗口和关键回放。`,
+      time: '12分钟前',
+      type: 'FAN'
+    }
+  ];
+}
+
+function getFocusIntelItems(entity: RacingEntity) {
+  const targetLabel = entity.type === 'TEAM' ? '车队' : '车手';
+
+  return [
+    { icon: MessageSquare, text: `${entity.name} 新闻流已同步：发布会、技术更新和相关社区热帖优先展示。`, time: '刚刚', color: 'bg-blue-500' },
+    { icon: TrendingUp, text: `${entity.name} 热度趋势上升，${targetLabel}关注页会继续过滤无关车队与车手内容。`, time: '14分钟前', color: 'bg-purple-500' },
+    { icon: Calendar, text: `${entity.name} 相关赛程提醒已加入主关注时间线。`, time: '3小时前', color: 'bg-green-500' }
+  ];
+}
+
 export default function FocusView() {
   const { mainFocus, setMainFocus } = useApp();
   const [isSelecting, setIsSelecting] = useState(false);
@@ -90,11 +151,7 @@ export default function FocusView() {
             
             {/* 数据仪表 - 极致紧凑 */}
             <div className="grid grid-cols-3 gap-3 px-2">
-              {[
-                { value: 'P3', label: 'RANK', icon: Trophy, color: 'text-amber-500' },
-                { value: '217', label: 'PTS', icon: Star, color: 'text-blue-500' },
-                { value: '0.02s', label: 'GAP', icon: Activity, color: 'text-racing-red' }
-              ].map((stat, i) => (
+              {getFocusStats(mainFocus).map((stat, i) => (
                 <div key={i} className="flex flex-col items-center gap-1 bg-white py-3 rounded-2xl border border-slate-100 shadow-sm">
                   <stat.icon className={`w-3.5 h-3.5 ${stat.color} opacity-80`} />
                   <span className="text-sm font-black italic text-slate-900 mono-data leading-none">{stat.value}</span>
@@ -114,10 +171,7 @@ export default function FocusView() {
                  </div>
               </div>
               <div className="space-y-4">
-                {[
-                  { user: 'SF_Update', text: '官方：由于降雨概率上升，我们将为 Leclerc 准备两套全新的全雨胎。', time: '2分钟前', type: 'TEAM' },
-                  { user: 'Charles_FanClub', text: '蒙扎站的头盔涂装真的太帅了！黄红配色的法拉利永远滴神！', time: '12分钟前', type: 'FAN' }
-                ].map((item, i) => (
+                {getFocusSocialItems(mainFocus).map((item, i) => (
                   <div key={i} className="p-6 bg-white rounded-[2.5rem] border border-slate-100 space-y-4 shadow-premium group cursor-pointer active:scale-[0.99] transition-all">
                     <div className="flex items-center justify-between">
                        <div className="flex items-center gap-3">
@@ -151,17 +205,13 @@ export default function FocusView() {
             <div className="space-y-4 px-2 pb-16">
               <h3 className="text-[12px] font-black uppercase tracking-[0.2em] text-slate-400 px-4">情报速达 Internal Intel</h3>
               <div className="space-y-4">
-                {[
-                  { icon: MessageSquare, text: '无线电：转向过度问题已修复，进入下一阶段测试', time: '刚刚', color: 'bg-blue-500' },
-                  { icon: TrendingUp, text: '动力单元升级预计将在斯帕赛道上线', time: '14分钟前', color: 'bg-purple-500' },
-                  { icon: Calendar, text: '赞德福特站模拟数据已同步至 Rig 终端', time: '3小时前', color: 'bg-green-500' }
-                ].map((item, i) => (
+                {getFocusIntelItems(mainFocus).map((item, i) => (
                   <div key={i} className="flex gap-6 p-6 bg-white rounded-[2rem] border border-slate-100 group hover:border-slate-300 transition-all shadow-premium">
                     <div className={`w-14 h-14 rounded-3xl flex items-center justify-center flex-none shadow-xl ${item.color} text-white`}>
                       <item.icon className="w-7 h-7" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-[14px] text-slate-800 leading-relaxed font-black">{item.text}</p>
+                      <p className="text-[12px] text-slate-700 leading-relaxed font-bold">{item.text}</p>
                       <span className="text-[10px] text-slate-400 font-bold mt-2.5 block tracking-widest uppercase">{item.time}</span>
                     </div>
                   </div>
@@ -180,7 +230,7 @@ export default function FocusView() {
           >
             <div className="px-10 flex items-center justify-between mb-10">
                <div>
-                  <h3 className="text-3xl font-black text-slate-900 tracking-tighter uppercase italic">Follow My Team</h3>
+                  <h3 className="text-3xl font-black text-slate-900 tracking-tighter uppercase italic">Follow My Focus</h3>
                   <p className="text-sm font-medium text-slate-400 mt-1">选择您当前最关注的车队或车手</p>
                </div>
                <button onClick={() => setIsSelecting(false)} className="w-14 h-14 bg-white rounded-[1.5rem] border border-slate-200 shadow-premium flex items-center justify-center active:scale-90 transition-all">

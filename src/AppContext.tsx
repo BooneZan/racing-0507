@@ -2,22 +2,25 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { RacingEntity, FocusType } from './types';
 import { MOCK_FOCUS_ENTITIES } from './constants';
 
+export type AppView = 'home' | 'races' | 'focus' | 'community' | 'gear';
+export type RaceTab = 'schedule' | 'standings' | 'news' | 'data';
+
 interface AppContextType {
   mainFocus: RacingEntity;
   setMainFocus: (entity: RacingEntity) => void;
-  activeView: string;
-  setActiveView: (view: string) => void;
-  setView: (view: string) => void;
-  isSimMode: boolean;
-  setIsSimMode: (mode: boolean) => void;
+  activeView: AppView;
+  setActiveView: (view: AppView) => void;
+  setView: (view: AppView) => void;
+  raceTab: RaceTab;
+  setRaceTab: (tab: RaceTab) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [mainFocus, setMainFocus] = useState<RacingEntity>(MOCK_FOCUS_ENTITIES[0]);
-  const [activeView, setActiveView] = useState('home');
-  const [isSimMode, setIsSimMode] = useState(false);
+  const [activeView, setActiveView] = useState<AppView>('home');
+  const [raceTab, setRaceTab] = useState<RaceTab>('schedule');
 
   return (
     <AppContext.Provider value={{ 
@@ -26,8 +29,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       activeView, 
       setActiveView,
       setView: setActiveView,
-      isSimMode,
-      setIsSimMode
+      raceTab,
+      setRaceTab
     }}>
       {children}
     </AppContext.Provider>
