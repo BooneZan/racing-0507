@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Heart, Share2, Calendar, BarChart2, Users, Shield, Map, Menu, ChevronRight, Newspaper, PlayCircle, BookOpen, Trophy } from 'lucide-react';
-import { MOCK_NEWS, MOCK_RACES, MOCK_CAROUSEL, MOCK_NEWS_CHANNELS, MOCK_RACE_SERIES } from '../../constants';
+import { ArrowRight, Heart, Share2, TrendingUp, Calendar, BarChart2, Users, Shield, Zap, Map, Menu, ChevronRight } from 'lucide-react';
+import { MOCK_NEWS, MOCK_RACES, MOCK_CAROUSEL } from '../../constants';
 import { AppView, RaceTab, useApp } from '../../AppContext';
 
 export default function HomeView() {
-  const { setView, setRaceTab, setActiveRaceSeries } = useApp();
+  const { setView, setRaceTab } = useApp();
   const [currentSlide, setCurrentSlide] = useState(0);
   const liveRace = MOCK_RACES.find(r => r.status === 'LIVE');
 
@@ -97,14 +97,14 @@ export default function HomeView() {
       {/* 金刚位导航 */}
       <div className="grid grid-cols-4 gap-y-8 gap-x-4 px-2">
         {[
-          { label: '新闻中心', color: '#EF4444', icon: Newspaper, view: 'races', raceTab: 'news' },
-          { label: '赛程赛果', color: '#3B82F6', icon: Calendar, view: 'races', raceTab: 'schedule' },
-          { label: '积分排行', color: '#F97316', icon: BarChart2, view: 'races', raceTab: 'standings' },
-          { label: '车手车队', color: '#8B5CF6', icon: Users, view: 'races', raceTab: 'data' },
-          { label: '视频图库', color: '#14B8A6', icon: PlayCircle, view: 'races', raceTab: 'news' },
-          { label: '赛事百科', color: '#64748B', icon: BookOpen, view: 'races', raceTab: 'data' },
+          { label: '赛程表', color: '#3B82F6', icon: Calendar, view: 'races', raceTab: 'schedule' },
+          { label: '积分榜', color: '#F97316', icon: BarChart2, view: 'races', raceTab: 'standings' },
+          { label: '赛事新闻', color: '#8B5CF6', icon: Users, view: 'races', raceTab: 'news' },
+          { label: '数据中心', color: '#F43F5E', icon: Map, view: 'races', raceTab: 'data' },
+          { label: '主关注', color: '#10B981', icon: TrendingUp, view: 'focus' },
           { label: '模拟专区', color: '#06B6D4', icon: Shield, view: 'gear' },
-          { label: '社区评分', color: '#F59E0B', icon: Menu, view: 'community' }
+          { label: '新手入门', color: '#F59E0B', icon: Zap, view: 'gear' },
+          { label: '社区评分', color: '#64748B', icon: Menu, view: 'community' }
         ].map((item) => (
           <div 
             key={item.label} 
@@ -123,66 +123,6 @@ export default function HomeView() {
             <span className="text-[11px] font-bold text-slate-500 group-hover:text-slate-900 transition-colors">{item.label}</span>
           </div>
         ))}
-      </div>
-
-      <div className="space-y-4">
-        <div className="flex items-center justify-between px-1">
-          <h3 className="text-sm font-black uppercase tracking-[0.1em] text-slate-800">新闻中心 Newsroom</h3>
-          <button
-            onClick={() => {
-              setRaceTab('news');
-              setView('races');
-            }}
-            className="text-[10px] font-bold text-slate-400"
-          >
-            全部 <ChevronRight className="w-3 h-3 inline" />
-          </button>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          {MOCK_NEWS_CHANNELS.map(channel => (
-            <button
-              key={channel.id}
-              onClick={() => {
-                setRaceTab('news');
-                setView('races');
-              }}
-              className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-left active:scale-[0.98] transition-all"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[9px] font-black text-slate-400 uppercase">{channel.count}</span>
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: channel.accent }} />
-              </div>
-              <h4 className="text-[12px] font-black text-slate-900">{channel.label}</h4>
-              <p className="text-[9px] text-slate-500 leading-relaxed mt-1 line-clamp-2">{channel.description}</p>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        <div className="flex items-center justify-between px-1">
-          <h3 className="text-sm font-black uppercase tracking-[0.1em] text-slate-800">赛事矩阵 Series</h3>
-          <Trophy className="w-4 h-4 text-slate-300" />
-        </div>
-        <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 pb-2">
-          {MOCK_RACE_SERIES.map(series => (
-            <button
-              key={series.id}
-              onClick={() => {
-                setActiveRaceSeries(series.id);
-                setRaceTab('news');
-                setView('races');
-              }}
-              className="min-w-[132px] rounded-2xl bg-white border border-slate-100 shadow-sm p-4 text-left active:scale-95 transition-all"
-            >
-              <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center text-[9px] font-black italic mb-4">
-                {series.logo}
-              </div>
-              <h4 className="text-[12px] font-black text-slate-900 truncate">{series.name}</h4>
-              <p className="text-[9px] text-slate-400 font-bold mt-1">{series.region} · {series.level}</p>
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* 实时比分/状态卡片 (如果有比赛) */}
@@ -227,7 +167,7 @@ export default function HomeView() {
         </div>
         
         <div className="space-y-4">
-          {MOCK_NEWS.slice(0, 6).map((item) => (
+          {MOCK_NEWS.map((item) => (
             <motion.div 
               key={item.id} 
               whileTap={{ scale: 0.98 }}
@@ -236,22 +176,14 @@ export default function HomeView() {
               <div className="w-28 h-20 rounded-2xl overflow-hidden flex-none shadow-sm">
                 <img src={item.image} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
               </div>
-              <div className="flex flex-col justify-between py-0.5 min-w-0">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[8px] font-black text-racing-red uppercase">{item.category || item.tags[0]}</span>
-                    <span className="text-[8px] font-bold text-slate-400">{item.time}</span>
-                  </div>
+              <div className="flex flex-col justify-between py-0.5">
                 <h4 className="text-[13px] font-bold leading-snug line-clamp-2 group-hover:text-racing-red transition-colors text-slate-900">
                   {item.title}
                 </h4>
-                  {item.summary && (
-                    <p className="text-[9px] text-slate-500 leading-relaxed line-clamp-1 mt-1">{item.summary}</p>
-                  )}
-                </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="text-[9px] font-black text-racing-red uppercase">{item.source}</span>
+                    <span className="text-[9px] text-slate-500 font-medium">· {item.time}</span>
                   </div>
                   <div className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
                     <Heart className="w-3 h-3 text-slate-400 hover:text-racing-red" />

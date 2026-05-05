@@ -13,8 +13,6 @@ interface AppContextType {
   setView: (view: AppView) => void;
   raceTab: RaceTab;
   setRaceTab: (tab: RaceTab) => void;
-  activeRaceSeries: string;
-  setActiveRaceSeries: (seriesId: string) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -23,7 +21,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [mainFocus, setMainFocus] = useState<RacingEntity>(MOCK_FOCUS_ENTITIES[0]);
   const [activeView, setActiveView] = useState<AppView>('home');
   const [raceTab, setRaceTab] = useState<RaceTab>('schedule');
-  const [activeRaceSeries, setActiveRaceSeries] = useState('f1');
 
   return (
     <AppContext.Provider value={{ 
@@ -33,9 +30,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setActiveView,
       setView: setActiveView,
       raceTab,
-      setRaceTab,
-      activeRaceSeries,
-      setActiveRaceSeries
+      setRaceTab
     }}>
       {children}
     </AppContext.Provider>
