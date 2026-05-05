@@ -38,6 +38,8 @@ export interface RaceSeries {
   name: string;
   logo: string;
   description: string;
+  region?: string;
+  level?: string;
 }
 
 export interface DriverStanding {
@@ -133,4 +135,37 @@ export interface CommunityPost {
   likes: number;
   comments: number;
   tags: string[];
+}
+
+export interface NewsChannel {
+  id: string;
+  label: string;
+  description: string;
+  count: string;
+  accent: string;
+}
+
+export interface SeriesHubInfo {
+  seriesId: string;
+  slogan: string;
+  basics: Array<{
+    label: string;
+    value: string;
+  }>;
+  guideCards: Array<{
+    title: string;
+    description: string;
+    meta: string;
+  }>;
+  media: Array<{
+    type: string;
+    title: string;
+    meta: string;
+  }>;
+}
+
+export interface SeriesStandings {
+  seriesId: string;
+  drivers: DriverStanding[];
+  teams: TeamStanding[];
 }

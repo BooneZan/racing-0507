@@ -19,7 +19,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-50 glass-morphism border-none px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <h1 className="text-xl font-display font-black italic text-racing-red flex items-center gap-1">
-            INTAKE <span className="text-slate-900 not-italic">F1</span>
+            INTAKE <span className="text-slate-900 not-italic">RACING</span>
           </h1>
         </div>
 

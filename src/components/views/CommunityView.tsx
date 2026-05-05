@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Users, MessageCircle, BarChart2, Star, TrendingUp, Filter, PlusSquare, Heart, Share2, ChevronRight } from 'lucide-react';
+import { Users, MessageCircle, Filter, PlusSquare, Heart, Share2, ChevronRight } from 'lucide-react';
 
 export default function CommunityView() {
-  const trendingTags = ['赛后谈', '模拟调校', '蒙扎事故', '外设晒单', '周中闲聊'];
+  const trendingTags = ['赛后评分', '文章评论', '技术争论', 'WEC新手', 'NASCAR规则', '模拟调校', '外设晒单'];
 
   return (
     <div className="space-y-6 pb-20">
@@ -32,7 +32,7 @@ export default function CommunityView() {
             <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">热门话题 Trending</h3>
          </div>
          <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-4 px-6 pb-2">
-            {['赛后复盘', '模拟调校', '蒙扎事故', '晒晒外设', '周中闲谈'].map(tag => (
+            {trendingTags.map(tag => (
                <button key={tag} className="px-5 py-3 glass-morphism rounded-full text-[10px] font-bold whitespace-nowrap active:bg-racing-red active:text-white transition-all border border-slate-200/50 hover:border-slate-300 text-slate-700 shadow-sm">
                   #{tag}
                </button>
@@ -66,12 +66,30 @@ export default function CommunityView() {
           },
           {
             author: 'F1视角_Insight',
-            title: '深度解析：维斯塔潘在蒙扎的速度优势来自哪里',
-            content: '从目前的 GPS 遥感数据看，红牛在出口加速阶段的牵引力依然是独一档的存在...',
+            title: '新闻中心那篇低阻尾翼分析里，有没有忽略轮胎温度窗口？',
+            content: '我觉得蒙扎速度优势不能只看尾速，出弯牵引和胎温进入窗口也很关键，大家怎么看...',
             likes: 256,
             comments: 48,
-            type: '解析',
+            type: '文章评论',
             time: '5小时前'
+          },
+          {
+            author: '耐力赛小队_Radio',
+            title: 'WEC 新手入坑：Hypercar 和 GT3 同场时到底该看什么？',
+            content: '推荐先看分组排名、交通处理和安全车后的进站窗口，不要只盯总成绩第一名...',
+            likes: 118,
+            comments: 64,
+            type: '新手',
+            time: '昨天'
+          },
+          {
+            author: '北美赛车观察',
+            title: 'NASCAR 的 Stage 积分是不是比 F1 更适合做社区讨论？',
+            content: '每个阶段都有独立目标，重启和黄旗会让策略争议更密集，评分区可以拆成多个节点...',
+            likes: 87,
+            comments: 39,
+            type: '规则讨论',
+            time: '2天前'
           }
         ].map((post, idx) => (
           <div key={idx} className="glass-morphism rounded-[2rem] p-6 space-y-4 group cursor-pointer active:scale-[0.99] transition-all border border-white/80 shadow-premium">
