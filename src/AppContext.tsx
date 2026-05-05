@@ -3,7 +3,7 @@ import { RacingEntity, FocusType } from './types';
 import { MOCK_FOCUS_ENTITIES } from './constants';
 
 export type AppView = 'home' | 'races' | 'focus' | 'community' | 'gear';
-export type RaceTab = 'schedule' | 'standings' | 'news' | 'data';
+export type RaceTab = 'news' | 'schedule' | 'results' | 'standings' | 'live' | 'data';
 
 interface AppContextType {
   mainFocus: RacingEntity;
