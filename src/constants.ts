@@ -58,7 +58,7 @@ export const MOCK_FOCUS_ENTITIES: RacingEntity[] = [
     id: 'dr-leclerc', 
     seriesId: 'f1', 
     name: 'Charles Leclerc', 
-    image: 'https://images.unsplash.com/photo-1574706182522-202044ccdec7?auto=format&fit=crop&q=80&w=200', 
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=CharlesLeclerc', 
     color: '#EF3333', 
     type: 'DRIVER',
     dob: '1997-10-16',
@@ -71,7 +71,7 @@ export const MOCK_FOCUS_ENTITIES: RacingEntity[] = [
     id: 'dr-hamilton', 
     seriesId: 'f1', 
     name: 'Lewis Hamilton', 
-    image: 'https://images.unsplash.com/photo-1574706182522-202044ccdec7?auto=format&fit=crop&q=80&w=200', 
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=LewisHamilton', 
     color: '#00D2BE', 
     type: 'DRIVER',
     dob: '1985-01-07',
@@ -84,7 +84,7 @@ export const MOCK_FOCUS_ENTITIES: RacingEntity[] = [
     id: 'dr-verstappen',
     seriesId: 'f1',
     name: 'Max Verstappen',
-    image: 'https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&q=80&w=200',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=MaxVerstappen',
     color: '#0600EF',
     type: 'DRIVER',
     dob: '1997-09-30',
@@ -97,7 +97,7 @@ export const MOCK_FOCUS_ENTITIES: RacingEntity[] = [
     id: 'dr-norris',
     seriesId: 'f1',
     name: 'Lando Norris',
-    image: 'https://images.unsplash.com/photo-1624396115567-33621980d28d?auto=format&fit=crop&q=80&w=200',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=LandoNorris',
     color: '#FF8700',
     type: 'DRIVER',
     dob: '1999-11-13',
@@ -110,7 +110,7 @@ export const MOCK_FOCUS_ENTITIES: RacingEntity[] = [
     id: 'dr-piastri',
     seriesId: 'f1',
     name: 'Oscar Piastri',
-    image: 'https://images.unsplash.com/photo-1624396115567-33621980d28d?auto=format&fit=crop&q=80&w=200',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=OscarPiastri',
     color: '#FF8700',
     type: 'DRIVER',
     dob: '2001-04-06',
@@ -170,17 +170,212 @@ export const MOCK_FOCUS_ENTITIES: RacingEntity[] = [
     championships: 3,
     recentRank: 'P1 (MotoGP)',
     bio: 'MotoGP factory team with a strong aero and power-unit development culture.'
+  },
+  {
+    id: 'motogp-bagnaia',
+    seriesId: 'motogp',
+    name: 'Francesco Bagnaia',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=FrancescoBagnaia',
+    color: '#B91C1C',
+    type: 'DRIVER',
+    dob: '1997-01-14',
+    nationality: 'Italian',
+    championships: 3,
+    recentRank: 'P1 (MotoGP)',
+    bio: 'Ducati rider known for clean race management and late-braking confidence.'
+  },
+  {
+    id: 'nascar-hendrick',
+    seriesId: 'nascar',
+    name: 'Hendrick Motorsports',
+    image: 'https://images.unsplash.com/photo-1540479859555-17af45c78602?auto=format&fit=crop&q=80&w=200',
+    color: '#2563EB',
+    type: 'TEAM',
+    founded: '1984',
+    headquarters: 'Concord, USA',
+    championships: 14,
+    recentRank: 'P1 (NASCAR)',
+    bio: 'NASCAR powerhouse with deep engineering depth across superspeedways and short tracks.'
+  },
+  {
+    id: 'nascar-larson',
+    seriesId: 'nascar',
+    name: 'Kyle Larson',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=KyleLarson',
+    color: '#2563EB',
+    type: 'DRIVER',
+    dob: '1992-07-31',
+    nationality: 'American',
+    championships: 1,
+    recentRank: 'P2 (NASCAR)',
+    bio: 'Versatile stock-car driver with strong oval and dirt racing instincts.'
+  },
+  {
+    id: 'indycar-penske',
+    seriesId: 'indycar',
+    name: 'Team Penske',
+    image: 'https://images.unsplash.com/photo-1562061172-75c737c6522f?auto=format&fit=crop&q=80&w=200',
+    color: '#DC2626',
+    type: 'TEAM',
+    founded: '1966',
+    headquarters: 'Mooresville, USA',
+    championships: 17,
+    recentRank: 'P1 (IndyCar)',
+    bio: 'IndyCar benchmark team with a long history of Indianapolis success.'
+  },
+  {
+    id: 'indycar-palou',
+    seriesId: 'indycar',
+    name: 'Alex Palou',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=AlexPalou',
+    color: '#0EA5E9',
+    type: 'DRIVER',
+    dob: '1997-04-01',
+    nationality: 'Spanish',
+    championships: 3,
+    recentRank: 'P1 (IndyCar)',
+    bio: 'Consistent title contender with strong tire and fuel management.'
+  },
+  {
+    id: 'imsa-penske-porsche',
+    seriesId: 'imsa',
+    name: 'Porsche Penske Motorsport',
+    image: 'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&q=80&w=200',
+    color: '#111827',
+    type: 'TEAM',
+    founded: '2023',
+    headquarters: 'Mooresville, USA',
+    championships: 1,
+    recentRank: 'P1 (IMSA)',
+    bio: 'Prototype programme focused on GTP endurance wins.'
+  },
+  {
+    id: 'imsa-cameron',
+    seriesId: 'imsa',
+    name: 'Dane Cameron',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=DaneCameron',
+    color: '#111827',
+    type: 'DRIVER',
+    dob: '1988-10-18',
+    nationality: 'American',
+    championships: 2,
+    recentRank: 'P2 (IMSA)',
+    bio: 'Prototype specialist with strong endurance racecraft.'
+  },
+  {
+    id: 'wrc-toyota',
+    seriesId: 'wrc',
+    name: 'Toyota Gazoo WRT',
+    image: 'https://images.unsplash.com/photo-1547915707-146aa238805f?auto=format&fit=crop&q=80&w=200',
+    color: '#DC2626',
+    type: 'TEAM',
+    founded: '2017',
+    headquarters: 'Jyväskylä, Finland',
+    championships: 4,
+    recentRank: 'P1 (WRC)',
+    bio: 'Works rally team with strong gravel and hybrid-era performance.'
+  },
+  {
+    id: 'wrc-rovanpera',
+    seriesId: 'wrc',
+    name: 'Kalle Rovanpera',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=KalleRovanpera',
+    color: '#DC2626',
+    type: 'DRIVER',
+    dob: '2000-10-01',
+    nationality: 'Finnish',
+    championships: 2,
+    recentRank: 'P1 (WRC)',
+    bio: 'Rally champion known for exceptional gravel speed and car control.'
+  },
+  {
+    id: 'f2-prema',
+    seriesId: 'f2',
+    name: 'PREMA Racing',
+    image: 'https://images.unsplash.com/photo-1541447271487-09612b3f49f7?auto=format&fit=crop&q=80&w=200',
+    color: '#EF4444',
+    type: 'TEAM',
+    founded: '1983',
+    headquarters: 'Grisignano di Zocco, Italy',
+    championships: 6,
+    recentRank: 'P2 (F2/F3)',
+    bio: 'Junior formula team known for developing top single-seater talent.'
+  },
+  {
+    id: 'f2-bortoleto',
+    seriesId: 'f2',
+    name: 'Gabriel Bortoleto',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=GabrielBortoleto',
+    color: '#16A34A',
+    type: 'DRIVER',
+    dob: '2004-10-14',
+    nationality: 'Brazilian',
+    championships: 1,
+    recentRank: 'P1 (F2)',
+    bio: 'Junior formula champion with strong race execution.'
+  },
+  {
+    id: 'dtm-abt',
+    seriesId: 'dtm',
+    name: 'ABT Sportsline',
+    image: 'https://images.unsplash.com/photo-1566024164372-0281f1133aa6?auto=format&fit=crop&q=80&w=200',
+    color: '#111827',
+    type: 'TEAM',
+    founded: '1991',
+    headquarters: 'Kempten, Germany',
+    championships: 5,
+    recentRank: 'P3 (DTM)',
+    bio: 'German GT squad with a long touring car and GT3 background.'
+  },
+  {
+    id: 'dtm-mirko',
+    seriesId: 'dtm',
+    name: 'Mirko Bortolotti',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=MirkoBortolotti',
+    color: '#111827',
+    type: 'DRIVER',
+    dob: '1990-01-10',
+    nationality: 'Italian',
+    championships: 0,
+    recentRank: 'P1 (DTM)',
+    bio: 'GT ace with strong qualifying pace and race consistency.'
+  },
+  {
+    id: 'supercars-triple-eight',
+    seriesId: 'supercars',
+    name: 'Triple Eight Race Engineering',
+    image: 'https://images.unsplash.com/photo-1540479859555-17af45c78602?auto=format&fit=crop&q=80&w=200',
+    color: '#2563EB',
+    type: 'TEAM',
+    founded: '2003',
+    headquarters: 'Banyo, Australia',
+    championships: 10,
+    recentRank: 'P1 (Supercars)',
+    bio: 'Australian Supercars team with a benchmark Bathurst record.'
+  },
+  {
+    id: 'supercars-feeney',
+    seriesId: 'supercars',
+    name: 'Broc Feeney',
+    image: 'https://api.dicebear.com/8.x/personas/svg?seed=BrocFeeney',
+    color: '#2563EB',
+    type: 'DRIVER',
+    dob: '2002-10-18',
+    nationality: 'Australian',
+    championships: 0,
+    recentRank: 'P2 (Supercars)',
+    bio: 'Young Supercars contender with strong race pace across street circuits.'
   }
 ];
 
 export const MOCK_CAROUSEL: NewsItem[] = [
   {
     id: 'c1',
-    title: '重磅！纽维确认签约法拉利，2025开启新篇章',
+    title: '围场焦点：法拉利主场胜利后，争冠节奏重新打开',
     image: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&q=80&w=600',
     time: '刚刚',
-    source: '官方发布',
-    tags: ['转会', 'F1']
+    source: '新闻中心',
+    tags: ['头条', 'F1']
   },
   {
     id: 'c2',
@@ -189,6 +384,38 @@ export const MOCK_CAROUSEL: NewsItem[] = [
     time: '1小时前',
     source: '模拟赛车周刊',
     tags: ['装备', '模拟赛车']
+  },
+  {
+    id: 'c3',
+    title: '新加坡夜赛前瞻：安全车、轮胎温度和排位位置决定胜负',
+    image: 'https://images.unsplash.com/photo-1541447271487-09612b3f49f7?auto=format&fit=crop&q=80&w=600',
+    time: '2小时前',
+    source: '赛事前瞻',
+    tags: ['前瞻', 'F1']
+  },
+  {
+    id: 'c4',
+    title: 'WEC 新手指南：Hypercar、GT3 和分组排名到底怎么看？',
+    image: 'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&q=80&w=600',
+    time: '今天',
+    source: '耐力频道',
+    tags: ['基础', 'WEC']
+  },
+  {
+    id: 'c5',
+    title: 'MotoGP 赛后评分：冲刺赛稳定性比单圈爆发更重要',
+    image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&q=80&w=600',
+    time: '昨天',
+    source: '两轮观察',
+    tags: ['评分', 'MotoGP']
+  },
+  {
+    id: 'c6',
+    title: '模拟社区赛招募：ACC 蒙扎夜赛开放报名',
+    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=600',
+    time: '明天',
+    source: '模拟专区',
+    tags: ['活动', '模拟赛车']
   }
 ];
 
@@ -282,6 +509,36 @@ export const MOCK_NEWS: NewsItem[] = [
     source: '北美赛车',
     category: '深度',
     tags: ['INDYCAR', '基础信息']
+  },
+  {
+    id: '10',
+    title: 'F2 / F3 周末指南：青年方程式为什么值得提前看',
+    summary: '把冲刺赛、主赛、轮胎策略和未来 F1 新秀观察点放在一起。',
+    image: 'https://images.unsplash.com/photo-1541447271487-09612b3f49f7?auto=format&fit=crop&q=80&w=400',
+    time: '今天',
+    source: '方程式阶梯',
+    category: '基础',
+    tags: ['F2', 'F3', '基础信息']
+  },
+  {
+    id: '11',
+    title: 'DTM 红牛环前瞻：GT3 组别里的排位、BoP 和轮胎窗口',
+    summary: '用 GT3 视角理解 DTM 的比赛节奏，以及为什么排位位置非常关键。',
+    image: 'https://images.unsplash.com/photo-1566024164372-0281f1133aa6?auto=format&fit=crop&q=80&w=400',
+    time: '今天',
+    source: 'GT 房车频道',
+    category: '前瞻',
+    tags: ['DTM', 'GT3', '前瞻']
+  },
+  {
+    id: '12',
+    title: 'Supercars Bathurst 1000：这条山道为什么是澳洲赛车圣地',
+    summary: '从赛道高度变化、长距离换人和安全车窗口解释 Bathurst 的魅力。',
+    image: 'https://images.unsplash.com/photo-1540479859555-17af45c78602?auto=format&fit=crop&q=80&w=400',
+    time: '昨天',
+    source: '澳洲赛车',
+    category: '基础',
+    tags: ['SUPERCARS', 'BATHURST', '基础信息']
   }
 ];
 
@@ -544,6 +801,65 @@ export const MOCK_RACES: RaceEvent[] = [
     sessions: [
       { id: 'shakedown', name: 'Shakedown', time: '周四 16:00 本地时间', status: 'FINISHED', result: 'P1 Rovanpera' },
       { id: 'power', name: 'Power Stage', time: '周日 18:00 本地时间', status: 'FINISHED', result: 'P1 Neuville' }
+    ]
+  },
+  {
+    id: 'f2-monza',
+    seriesId: 'f2',
+    name: 'F2 / F3 蒙扎周末',
+    circuit: '蒙扎赛道',
+    date: '8.30 - 9.1',
+    status: 'UPCOMING',
+    trackDetail: {
+      length: '5.793 km',
+      laps: 30,
+      record: { time: '1:31.246', driver: 'F2 Pole Lap', year: 2023 },
+      turns: 11,
+      difficulty: 4
+    },
+    sessions: [
+      { id: 'f3-qual', name: 'F3 排位赛', time: '周五 21:00 本地时间', status: 'UPCOMING' },
+      { id: 'f2-sprint', name: 'F2 冲刺赛', time: '周六 20:15 本地时间', status: 'UPCOMING' },
+      { id: 'f2-feature', name: 'F2 主赛', time: '周日 16:00 本地时间', status: 'UPCOMING' }
+    ]
+  },
+  {
+    id: 'dtm-redbullring',
+    seriesId: 'dtm',
+    name: 'DTM 红牛环站',
+    circuit: 'Red Bull Ring',
+    date: '9.27 - 9.29',
+    status: 'UPCOMING',
+    trackDetail: {
+      length: '4.318 km',
+      laps: 35,
+      record: { time: '1:28.772', driver: 'DTM GT3', year: 2023 },
+      turns: 10,
+      difficulty: 3
+    },
+    sessions: [
+      { id: 'race1', name: 'Race 1', time: '周六 19:30 本地时间', status: 'UPCOMING' },
+      { id: 'race2', name: 'Race 2', time: '周日 19:30 本地时间', status: 'UPCOMING' }
+    ]
+  },
+  {
+    id: 'supercars-bathurst',
+    seriesId: 'supercars',
+    name: 'Bathurst 1000',
+    circuit: 'Mount Panorama Circuit',
+    date: '10.10 - 10.13',
+    status: 'UPCOMING',
+    trackDetail: {
+      length: '6.213 km',
+      laps: 161,
+      record: { time: '2:03.373', driver: 'Chaz Mostert', year: 2019 },
+      turns: 23,
+      difficulty: 5
+    },
+    sessions: [
+      { id: 'practice', name: 'Practice', time: '周四 08:00 本地时间', status: 'UPCOMING' },
+      { id: 'top10', name: 'Top Ten Shootout', time: '周六 16:00 本地时间', status: 'UPCOMING' },
+      { id: 'race', name: '1000 公里正赛', time: '周日 10:30 本地时间', status: 'UPCOMING' }
     ]
   }
 ];

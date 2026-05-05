@@ -6,6 +6,7 @@ import RacesView from './components/views/RacesView';
 import FocusView from './components/views/FocusView';
 import CommunityView from './components/views/CommunityView';
 import GearView from './components/views/GearView';
+import ProfileView from './components/views/ProfileView';
 
 function AppContent() {
   const { activeView } = useApp();
@@ -17,6 +18,7 @@ function AppContent() {
       case 'focus': return <FocusView />;
       case 'community': return <CommunityView />;
       case 'gear': return <GearView />;
+      case 'profile': return <ProfileView />;
       default: return <HomeView />;
     }
   };

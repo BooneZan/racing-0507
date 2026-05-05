@@ -134,3 +134,32 @@ export interface CommunityPost {
   comments: number;
   tags: string[];
 }
+
+export interface UserProfile {
+  name: string;
+  handle: string;
+  avatar: string;
+  bio: string;
+  team: string;
+  level: string;
+  bestLap: string;
+  favoriteGames: string[];
+  rig: string[];
+  collections: string[];
+}
+
+export interface SavedItem {
+  id: string;
+  title: string;
+  type: 'news' | 'race' | 'gear' | 'post';
+  meta: string;
+}
+
+export interface AppNotification {
+  id: string;
+  title: string;
+  message: string;
+  time: string;
+  type: 'race' | 'community' | 'system' | 'focus';
+  read: boolean;
+}

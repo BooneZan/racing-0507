@@ -7,6 +7,7 @@ import {
   Calendar,
   ChevronRight,
   CircleDollarSign,
+  Database,
   FileText,
   Flag,
   Gamepad2,
@@ -70,9 +71,6 @@ const EQUIPMENT_CATEGORIES = [
   { id: 'cockpit', label: '座舱' },
   { id: 'display', label: '显示器 / VR' }
 ] as const;
-
-const EQUIPMENT_BRANDS = ['全部', 'Moza', 'Simagic', 'Fanatec', 'Logitech', 'Asetek'] as const;
-const EQUIPMENT_PLATFORMS = ['全部', 'PC', 'Xbox', 'PlayStation'] as const;
 
 const EQUIPMENT_LIBRARY = [
   {
@@ -261,10 +259,7 @@ const PROFILE_SUMMARY = {
 
 export default function GearView() {
   const [page, setPage] = useState<SimPage>('hub');
-  const [equipmentCategory, setEquipmentCategory] = useState<EquipmentCategory>('base');
-  const [equipmentBrand, setEquipmentBrand] = useState<string>('全部');
-  const [equipmentPlatform, setEquipmentPlatform] = useState<string>('全部');
-  const [equipmentQuery, setEquipmentQuery] = useState('');
+  const [selectedEquipmentCategory, setSelectedEquipmentCategory] = useState<EquipmentCategory | null>(null);
   const [selectedEquipmentId, setSelectedEquipmentId] = useState<string | null>(null);
   const [selectedGame, setSelectedGame] = useState<(typeof GAMES)[number] | null>(null);
   const [gameTab, setGameTab] = useState<GameTab>('newbie');
@@ -273,17 +268,10 @@ export default function GearView() {
     window.scrollTo(0, 0);
   }, [page, selectedGame, gameTab]);
 
-  const filteredEquipment = EQUIPMENT_LIBRARY.filter((item) => {
-    const categoryMatch = item.category === equipmentCategory;
-    const brandMatch = equipmentBrand === '全部' || item.brand === equipmentBrand;
-    const platformMatch = equipmentPlatform === '全部' || item.platform === equipmentPlatform;
-    const query = equipmentQuery.trim().toLowerCase();
-    const textMatch = !query || item.name.toLowerCase().includes(query) || item.brand.toLowerCase().includes(query) || item.fit.toLowerCase().includes(query);
-
-    return categoryMatch && brandMatch && platformMatch && textMatch;
-  });
-
-  const selectedEquipment = EQUIPMENT_LIBRARY.find((item) => item.id === selectedEquipmentId) || filteredEquipment[0] || EQUIPMENT_LIBRARY[0];
+  const categoryEquipment = selectedEquipmentCategory
+    ? EQUIPMENT_LIBRARY.filter((item) => item.category === selectedEquipmentCategory)
+    : [];
+  const selectedEquipment = EQUIPMENT_LIBRARY.find((item) => item.id === selectedEquipmentId) || categoryEquipment[0] || EQUIPMENT_LIBRARY[0];
 
   const renderBackHeader = (title: string, description: string, onBack: () => void) => (
     <div className="space-y-4">
@@ -382,8 +370,7 @@ export default function GearView() {
               key={item.id}
               onClick={() => {
                 setPage('equipment');
-                setEquipmentCategory(item.category);
-                setEquipmentBrand(item.brand);
+                setSelectedEquipmentCategory(item.category);
                 setSelectedEquipmentId(item.id);
               }}
               className="w-full glass-morphism rounded-[1.5rem] p-4 border border-white/80 shadow-premium text-left active:scale-[0.99] transition-all"
@@ -403,170 +390,145 @@ export default function GearView() {
     </div>
   );
 
-  const renderEquipment = () => (
-    <div className="space-y-6">
-      {renderBackHeader('设备', '像汽车之家那样先按品牌和分类筛，再看参数、适合人群、兼容平台和设置分享。', () => setPage('hub'))}
+  const renderEquipment = () => {
+    const categoryInfo = EQUIPMENT_CATEGORIES.find((category) => category.id === selectedEquipmentCategory);
 
-      <div className="glass-morphism rounded-[1.75rem] p-4 border border-white/80 shadow-premium flex items-center gap-3">
-        <Search className="w-4 h-4 text-slate-300" />
-        <input
-          value={equipmentQuery}
-          onChange={(event) => setEquipmentQuery(event.target.value)}
-          placeholder="搜索品牌、型号、适合人群"
-          className="w-full bg-transparent text-[12px] font-bold text-slate-700 outline-none placeholder:text-slate-300"
-        />
-      </div>
+    if (!selectedEquipmentCategory) {
+      return (
+        <div className="space-y-6">
+          {renderBackHeader('设备', '设备区先按类型分板块：方向盘基座、踏板、排挡、手刹、座舱、显示器 / VR。点进一个板块后，再看该类设备的参数、适合人群和相关内容。', () => setPage('hub'))}
 
-      <div className="space-y-2">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.25em] px-1">品牌</p>
-        <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-1 px-1">
-          {EQUIPMENT_BRANDS.map((brand) => (
-            <button
-              key={brand}
-              onClick={() => setEquipmentBrand(brand)}
-              className={`px-4 py-3 rounded-full border text-[10px] font-black whitespace-nowrap transition-all ${equipmentBrand === brand ? 'bg-slate-900 text-white border-slate-900 shadow-xl' : 'bg-white text-slate-500 border-slate-100 shadow-sm'}`}
-            >
-              {brand}
-            </button>
-          ))}
-        </div>
-      </div>
+          <div className="grid grid-cols-2 gap-4">
+            {EQUIPMENT_CATEGORIES.map((category) => {
+              const items = EQUIPMENT_LIBRARY.filter((item) => item.category === category.id);
+              const brands = Array.from(new Set(items.map((item) => item.brand))).slice(0, 3);
 
-      <div className="space-y-2">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.25em] px-1">分类</p>
-        <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-1 px-1">
-          {EQUIPMENT_CATEGORIES.map((category) => (
-            <button
-              key={category.id}
-              onClick={() => setEquipmentCategory(category.id)}
-              className={`px-4 py-3 rounded-full border text-[10px] font-black whitespace-nowrap transition-all ${equipmentCategory === category.id ? 'bg-slate-900 text-white border-slate-900 shadow-xl' : 'bg-white text-slate-500 border-slate-100 shadow-sm'}`}
-            >
-              {category.label}
-            </button>
-          ))}
-        </div>
-      </div>
+              return (
+                <button
+                  key={category.id}
+                  onClick={() => {
+                    setSelectedEquipmentCategory(category.id);
+                    setSelectedEquipmentId(items[0]?.id || null);
+                  }}
+                  className="glass-morphism rounded-[1.75rem] p-5 border border-white/80 shadow-premium text-left active:scale-[0.98] transition-all"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-2xl bg-racing-blue/5 border border-racing-blue/10 flex items-center justify-center">
+                      <Shield className="w-4 h-4 text-racing-blue" />
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-300" />
+                  </div>
+                  <h3 className="text-[17px] font-display font-black italic text-slate-900 mt-5">{category.label}</h3>
+                  <p className="text-[10px] font-bold text-slate-500 mt-2 leading-relaxed">{items.length} 款设备 · {brands.join(' / ')}</p>
+                </button>
+              );
+            })}
+          </div>
 
-      <div className="space-y-2">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.25em] px-1">平台</p>
-        <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-1 px-1">
-          {EQUIPMENT_PLATFORMS.map((platform) => (
-            <button
-              key={platform}
-              onClick={() => setEquipmentPlatform(platform)}
-              className={`px-4 py-3 rounded-full border text-[10px] font-black whitespace-nowrap transition-all ${equipmentPlatform === platform ? 'bg-slate-900 text-white border-slate-900 shadow-xl' : 'bg-white text-slate-500 border-slate-100 shadow-sm'}`}
-            >
-              {platform}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-3">
-        {filteredEquipment.map((item) => (
-          <button
-            key={item.id}
-            onClick={() => setSelectedEquipmentId(item.id)}
-            className={`w-full glass-morphism rounded-[1.5rem] p-4 border shadow-premium text-left active:scale-[0.99] transition-all ${selectedEquipment.id === item.id ? 'border-racing-blue/30' : 'border-white/80'}`}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-black text-racing-blue uppercase tracking-widest">{item.brand}</p>
-                <h4 className="text-[14px] font-display font-black italic text-slate-900 mt-2">{item.name}</h4>
-                <p className="text-[10px] text-slate-500 font-bold mt-2">{item.fit}</p>
-              </div>
-              <div className="text-right">
-                <p className="text-[13px] font-black text-racing-red mono-data">{item.price}</p>
-                <p className="text-[9px] text-slate-400 font-bold mt-2">{item.platform}</p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2 mt-4">
-              {Object.entries(item.specs).slice(0, 3).map(([key, value]) => (
-                <span key={key} className="px-2.5 py-1 rounded-full bg-slate-100 text-[9px] font-bold text-slate-500 border border-slate-200">
-                  {key}: {value}
-                </span>
+          <div className="space-y-4">
+            <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">设备内容板块</h3>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { title: '设备库', text: '参数、价格区间、适合人群', icon: Database },
+                { title: '兼容性', text: '设备和平台/游戏是否可用', icon: Settings2 },
+                { title: '设置分享', text: 'FFB、踏板曲线、按键映射', icon: Wrench },
+                { title: '装机秀', text: '展示 rig 和完整配置单', icon: Monitor },
+              ].map((block) => (
+                <div key={block.title} className="glass-morphism rounded-[1.5rem] p-4 border border-white/80 shadow-premium">
+                  <block.icon className="w-5 h-5 text-racing-red" />
+                  <h4 className="text-[13px] font-black text-slate-900 mt-4">{block.title}</h4>
+                  <p className="text-[10px] font-bold text-slate-500 leading-relaxed mt-2">{block.text}</p>
+                </div>
               ))}
             </div>
-          </button>
-        ))}
-      </div>
-
-      {selectedEquipment && (
-        <div className="glass-morphism rounded-[2rem] p-5 border border-white/80 shadow-premium">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[10px] font-black text-racing-blue uppercase tracking-widest">{selectedEquipment.brand}</p>
-              <h4 className="text-[18px] font-display font-black italic text-slate-900 mt-2">{selectedEquipment.name}</h4>
-            </div>
-            <span className="text-[14px] font-black text-racing-red mono-data">{selectedEquipment.price}</span>
           </div>
-          <div className="grid grid-cols-2 gap-3 mt-5">
-            {Object.entries(selectedEquipment.specs).map(([key, value]) => (
-              <div key={key} className="rounded-[1.25rem] bg-slate-50 border border-slate-100 p-3">
-                <p className="text-[8px] text-slate-400 font-black uppercase tracking-widest">{key}</p>
-                <p className="text-[11px] font-bold text-slate-700 mt-2">{value}</p>
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-y-6">
+        {renderBackHeader(categoryInfo?.label || '设备', '当前只看这个设备分类的内容：设备列表、参数详情、兼容性、设置分享和买前咨询都围绕这个分类展开。', () => setSelectedEquipmentCategory(null))}
+
+        <div className="space-y-3">
+          {categoryEquipment.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setSelectedEquipmentId(item.id)}
+              className={`w-full glass-morphism rounded-[1.5rem] p-4 border shadow-premium text-left active:scale-[0.99] transition-all ${selectedEquipment.id === item.id ? 'border-racing-blue/30 bg-white/90' : 'border-white/80'}`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[10px] font-black text-racing-blue uppercase tracking-widest">{item.brand}</p>
+                  <h4 className="text-[14px] font-display font-black italic text-slate-900 mt-2">{item.name}</h4>
+                  <p className="text-[10px] text-slate-500 font-bold mt-2">{item.fit}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-[13px] font-black text-racing-red mono-data">{item.price}</p>
+                  <p className="text-[9px] text-slate-400 font-bold mt-2">{item.platform}</p>
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {selectedEquipment && (
+          <div className="glass-morphism rounded-[2rem] p-5 border border-white/80 shadow-premium">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-[10px] font-black text-racing-blue uppercase tracking-widest">{selectedEquipment.brand}</p>
+                <h4 className="text-[18px] font-display font-black italic text-slate-900 mt-2">{selectedEquipment.name}</h4>
+              </div>
+              <span className="text-[14px] font-black text-racing-red mono-data">{selectedEquipment.price}</span>
+            </div>
+            <div className="grid grid-cols-2 gap-3 mt-5">
+              {Object.entries(selectedEquipment.specs).map(([key, value]) => (
+                <div key={key} className="rounded-[1.25rem] bg-slate-50 border border-slate-100 p-3">
+                  <p className="text-[8px] text-slate-400 font-black uppercase tracking-widest">{key}</p>
+                  <p className="text-[11px] font-bold text-slate-700 mt-2">{value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="space-y-4">
+          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">相关内容</h3>
+          <div className="space-y-3">
+            {COMPATIBILITY_ROWS.slice(0, 2).map((row) => (
+              <div key={`${row.hardware}-${row.game}`} className="glass-morphism rounded-[1.5rem] p-4 border border-white/80 shadow-premium">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[12px] font-black text-slate-900">{row.hardware}</p>
+                    <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">{row.platform} · {row.game}</p>
+                  </div>
+                  <span className={`px-2.5 py-1 rounded-full text-[9px] font-black ${row.status === '推荐' ? 'bg-green-50 text-green-600' : row.status === '可用' ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'}`}>{row.status}</span>
+                </div>
+                <p className="text-[10px] text-slate-500 font-bold mt-3">{row.note}</p>
+              </div>
+            ))}
+            {SETTINGS_SHARES.map((item) => (
+              <div key={item.title} className="glass-morphism rounded-[1.5rem] p-4 border border-white/80 shadow-premium">
+                <p className="text-[12px] font-black text-slate-900">{item.title}</p>
+                <p className="text-[10px] text-slate-500 font-bold mt-2">{item.detail}</p>
               </div>
             ))}
           </div>
         </div>
-      )}
 
-      <div className="space-y-4">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">兼容性数据库 Compatibility</h3>
-        <div className="space-y-3">
-          {COMPATIBILITY_ROWS.map((row) => (
-            <div key={`${row.hardware}-${row.game}`} className="glass-morphism rounded-[1.5rem] p-4 border border-white/80 shadow-premium">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-[12px] font-black text-slate-900">{row.hardware}</p>
-                  <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">{row.platform} · {row.game}</p>
-                </div>
-                <span className={`px-2.5 py-1 rounded-full text-[9px] font-black ${row.status === '推荐' ? 'bg-green-50 text-green-600' : row.status === '可用' ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'}`}>{row.status}</span>
-              </div>
-              <p className="text-[10px] text-slate-500 font-bold mt-3">{row.note}</p>
-            </div>
-          ))}
+        <div className="space-y-4">
+          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">买前咨询</h3>
+          <div className="flex flex-wrap gap-3">
+            {PREBUY_TAGS.map((tag) => (
+              <button key={tag} className="px-4 py-3 rounded-full bg-white border border-slate-100 shadow-sm text-[10px] font-black text-slate-500">
+                {tag}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
-
-      <div className="space-y-4">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">设置分享 Setup Shares</h3>
-        <div className="space-y-3">
-          {SETTINGS_SHARES.map((item) => (
-            <div key={item.title} className="glass-morphism rounded-[1.5rem] p-4 border border-white/80 shadow-premium">
-              <p className="text-[12px] font-black text-slate-900">{item.title}</p>
-              <p className="text-[10px] text-slate-500 font-bold mt-2">{item.detail}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">Rig 装机秀</h3>
-        <div className="space-y-3">
-          {RIG_SHOWCASE.map((rig) => (
-            <div key={rig.title} className="glass-morphism rounded-[1.5rem] p-4 border border-white/80 shadow-premium">
-              <p className="text-[10px] font-black text-racing-blue uppercase tracking-widest">{rig.user}</p>
-              <h4 className="text-[14px] font-display font-black italic text-slate-900 mt-2">{rig.title}</h4>
-              <p className="text-[10px] text-slate-500 font-bold mt-2">{rig.gear}</p>
-              <p className="text-[9px] text-slate-400 font-bold mt-3">{rig.likes} 喜欢</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">买前咨询</h3>
-        <div className="flex flex-wrap gap-3">
-          {PREBUY_TAGS.map((tag) => (
-            <button key={tag} className="px-4 py-3 rounded-full bg-white border border-slate-100 shadow-sm text-[10px] font-black text-slate-500">
-              {tag}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+    );
+  };
 
   const renderGames = () => {
     if (!selectedGame) {

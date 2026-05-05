@@ -15,6 +15,7 @@ import {
   MOCK_VIDEO_ITEMS,
 } from '../../constants';
 import { RaceTab, useApp } from '../../AppContext';
+import EntityMark from '../EntityMark';
 
 const years = ['2026', '2025', '2024'];
 const shareTargets = ['Facebook', 'X', 'WhatsApp', 'LinkedIn', 'Pinterest', 'Viber'];
@@ -85,6 +86,15 @@ export default function RacesView() {
     .slice()
     .sort((a, b) => liveSort === 'new' ? b.time.localeCompare(a.time) : b.lap.localeCompare(a.lap));
   const ratings = MOCK_DRIVER_RATINGS.filter(rating => rating.seriesId === activeSeries || activeSeries === 'f1');
+  const driverStandingRows = activeSeries === 'f1'
+    ? MOCK_STANDINGS
+    : activeDrivers.map((driver, index) => ({
+      position: index + 1,
+      driver: driver.name,
+      team: activeTeams[0]?.name || seriesInfo?.name || activeSeries,
+      points: 120 - index * 14,
+      trend: index === 0 ? 'up' : 'steady' as const
+    }));
 
   const switchSeries = (seriesId: string) => {
     setActiveSeries(seriesId);
@@ -381,7 +391,7 @@ export default function RacesView() {
               <HeaderWithYears title={`${seriesInfo?.name || activeSeries} ${selectedYear} Standings`} selectedYear={selectedYear} onYear={setSelectedYear} />
               <Segmented value={standingsMode} items={[{ id: 'drivers', label: 'Drivers' }, { id: 'teams', label: 'Teams' }]} onChange={value => setStandingsMode(value as 'drivers' | 'teams')} />
               <div className="space-y-3">
-                {standingsMode === 'drivers' ? MOCK_STANDINGS.map(entry => (
+                {standingsMode === 'drivers' ? (driverStandingRows.length ? driverStandingRows : MOCK_STANDINGS).map(entry => (
                   <StandingRow key={entry.driver} position={entry.position} name={entry.driver} meta={entry.team} points={entry.points} onFocus={() => setFocusEntity(entry.driver, 'DRIVER')} />
                 )) : activeTeams.map((team, index) => (
                   <StandingRow key={team.id} position={index + 1} name={team.name} meta={team.base} points={420 - index * 38} onFocus={() => setFocusEntity(team.name, 'TEAM')} />
@@ -406,7 +416,7 @@ export default function RacesView() {
                   <Activity className="w-4 h-4 text-racing-red" />
                 </div>
                 <div className="space-y-2">
-                  {MOCK_STANDINGS.slice(0, 3).map(entry => (
+                  {(driverStandingRows.length ? driverStandingRows : MOCK_STANDINGS).slice(0, 3).map(entry => (
                     <div key={entry.driver} className="flex items-center justify-between rounded-xl bg-white border border-slate-100 px-3 py-2">
                       <p className="text-[11px] font-black text-slate-900">P{entry.position} {entry.driver}</p>
                       <span className="text-[9px] font-black text-slate-400">{entry.team}</span>
@@ -443,7 +453,7 @@ export default function RacesView() {
                 <div className="space-y-3">
                   {(activeDrivers.length ? activeDrivers : MOCK_FOCUS_ENTITIES.filter(entity => entity.type === 'DRIVER').slice(0, 4)).map(driver => (
                     <div key={driver.id} className="glass-morphism rounded-2xl p-4 border border-white/80 flex items-center gap-4">
-                      <img src={driver.image} className="w-12 h-12 rounded-xl object-cover" alt="" />
+                      <EntityMark entity={driver} size="md" />
                       <div className="flex-1 min-w-0">
                         <h4 className="text-xs font-black text-slate-900">{driver.name}</h4>
                         <p className="text-[9px] text-slate-500 mt-0.5">国籍 {driver.nationality || '待补'} · 生日 {driver.dob || '待补'}</p>

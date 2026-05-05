@@ -4,6 +4,7 @@ import { Star, TrendingUp, Calendar, Zap, MessageSquare, ArrowRight, Activity, T
 import { useApp } from '../../AppContext';
 import { MOCK_FOCUS_ENTITIES, MOCK_RACE_SERIES } from '../../constants';
 import { RacingEntity } from '../../types';
+import EntityMark from '../EntityMark';
 
 const focusPoints: Record<string, string> = {
   'f1-ferrari': '217',
@@ -97,13 +98,7 @@ export default function FocusView() {
             <div className="flex items-center justify-between px-2">
               <div className="flex items-center gap-3">
                 <div className="relative">
-                  <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-white shadow-md">
-                      <img 
-                        src={mainFocus.image} 
-                        alt="" 
-                        className="w-full h-full object-cover" 
-                      />
-                  </div>
+                  <EntityMark entity={mainFocus} size="md" />
                   <div 
                     className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full flex items-center justify-center border border-white shadow-sm"
                     style={{ backgroundColor: mainFocus.color }}
@@ -123,7 +118,7 @@ export default function FocusView() {
                 className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 text-slate-400 hover:bg-slate-200 hover:text-racing-red transition-all active:scale-95"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span className="text-[9px] font-bold uppercase tracking-widest">Switch</span>
+                <span className="text-[9px] font-bold uppercase tracking-widest">切换</span>
               </button>
             </div>
 
@@ -226,7 +221,7 @@ export default function FocusView() {
             initial={{ opacity: 0, x: 100 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -100 }}
-            className="absolute inset-x-[-24px] inset-y-[-24px] z-50 bg-slate-50 flex flex-col pt-14 overflow-hidden"
+            className="fixed inset-0 z-[80] bg-slate-50 flex flex-col pt-16 overflow-hidden"
           >
             <div className="px-10 flex items-center justify-between mb-10">
                <div>
@@ -251,7 +246,7 @@ export default function FocusView() {
                       onClick={() => setSelectedSeries(series.id)}
                       className={`group flex flex-col items-center gap-3 min-w-[100px] p-6 rounded-[2.5rem] border transition-all duration-300 ${selectedSeries === series.id ? 'bg-white border-slate-900 shadow-2xl scale-105 -translate-y-1' : 'bg-white border-slate-100 text-slate-400 hover:border-slate-300'}`}
                     >
-                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black italic text-xl transition-colors ${selectedSeries === series.id ? 'bg-slate-900 text-white' : 'bg-slate-50'}`}>
+                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black italic text-[15px] transition-colors ${selectedSeries === series.id ? 'bg-slate-900 text-white' : 'bg-slate-50'}`}>
                         {series.logo}
                       </div>
                       <span className={`text-[10px] font-black uppercase tracking-tight ${selectedSeries === series.id ? 'text-slate-900' : 'text-slate-400'}`}>{series.name}</span>
@@ -290,8 +285,8 @@ export default function FocusView() {
                       onClick={() => handleSelect(entity)}
                       className={`flex items-center gap-6 p-5 rounded-[2.5rem] border transition-all active:scale-[0.97] group ${mainFocus.id === entity.id ? 'bg-white border-racing-red shadow-2xl ring-1 ring-racing-red/20' : 'bg-white border-slate-100 hover:border-slate-300'}`}
                     >
-                       <div className="w-20 h-20 rounded-[1.75rem] overflow-hidden shadow-inner bg-slate-50 border border-slate-100 group-hover:scale-105 transition-transform">
-                          <img src={entity.image} className="w-full h-full object-cover" alt="" />
+                       <div className="group-hover:scale-105 transition-transform">
+                          <EntityMark entity={entity} size="lg" />
                        </div>
                        <div className="flex-1 text-left">
                           <h4 className="text-lg font-black text-slate-900 tracking-tight italic uppercase">{entity.name}</h4>
