@@ -1,11 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Home, Trophy, Users, Shield, Bell } from 'lucide-react';
+import { Home, Trophy, Users, Shield, Bell, CheckCheck, MessageCircle, Radio, X, Zap } from 'lucide-react';
 import { useApp } from '../AppContext';
 import EntityMark from './EntityMark';
 
 export default function Shell({ children }: { children: React.ReactNode }) {
-  const { activeView, setActiveView, mainFocus, userProfile } = useApp();
+  const {
+    activeView,
+    setActiveView,
+    mainFocus,
+    userProfile,
+    notifications,
+    unreadCount,
+    markNotificationRead,
+    markAllNotificationsRead,
+    openRoute
+  } = useApp();
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   const tabs = [
     { id: 'home', icon: Home, label: '首页' },
@@ -15,22 +26,50 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     { id: 'community', icon: Users, label: '社区' },
   ] as const;
 
+  const openNotification = (notificationId: string, type: string) => {
+    markNotificationRead(notificationId);
+    if (type === 'race') {
+      openRoute({ view: 'races', kind: 'race', id: 'f1-italy', tab: 'live' });
+    }
+    if (type === 'community') openRoute({ view: 'community', kind: 'post', id: 'post-r12-r16' });
+    if (type === 'focus') setActiveView('focus');
+    if (type === 'system') setActiveView('gear');
+    setNotificationsOpen(false);
+  };
+
+  const notificationIcon = (type: string) => {
+    if (type === 'race') return Radio;
+    if (type === 'community') return MessageCircle;
+    if (type === 'focus') return Trophy;
+    return Zap;
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden selection:bg-racing-red/10">
       <header className="sticky top-0 z-50 bg-[#F8FAFC]/92 backdrop-blur-xl border-b border-slate-200/60">
         <div className="w-full max-w-md mx-auto h-14 px-4 flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">
-            <h1 className="text-[18px] leading-none font-display font-black italic text-racing-red flex items-center gap-0.5">
-              INTAKE <span className="text-slate-900 not-italic">F1</span>
+            <h1 className="text-[17px] leading-none font-display font-black italic text-racing-red flex items-center gap-0.5">
+              INTAKE <span className="text-slate-900 not-italic">RACING</span>
             </h1>
           </div>
 
           <div className="flex items-center gap-2">
-            <button className="relative w-9 h-9 rounded-full bg-white border border-slate-200/80 shadow-sm flex items-center justify-center transition-colors active:bg-slate-100">
+            <button
+              type="button"
+              onClick={() => setNotificationsOpen(open => !open)}
+              className={`relative w-9 h-9 rounded-full bg-white border shadow-sm flex items-center justify-center transition-colors active:bg-slate-100 ${notificationsOpen ? 'border-racing-red/40 text-racing-red' : 'border-slate-200/80'}`}
+              aria-label="消息通知"
+            >
               <Bell className="w-4 h-4 text-slate-500" />
-              <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-racing-red" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-racing-red text-white text-[9px] leading-4 font-black text-center shadow-sm">
+                  {unreadCount}
+                </span>
+              )}
             </button>
             <button
+              type="button"
               onClick={() => setActiveView('profile')}
               className={`w-9 h-9 rounded-full overflow-hidden border transition-colors bg-white shadow-sm p-0.5 ${activeView === 'profile' ? 'border-racing-red' : 'border-slate-200/80'}`}
               aria-label="个人主页"
@@ -40,6 +79,84 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </header>
+
+      <AnimatePresence>
+        {notificationsOpen && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="关闭通知"
+              className="fixed inset-0 z-[60] bg-slate-950/10 backdrop-blur-[1px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setNotificationsOpen(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              className="fixed left-0 right-0 top-16 z-[70] px-4"
+            >
+              <div className="w-full max-w-md mx-auto glass-morphism rounded-[2rem] border border-white/80 shadow-2xl p-4 space-y-4">
+                <div className="flex items-center justify-between px-1">
+                  <div>
+                    <p className="text-[10px] font-black text-racing-red uppercase tracking-[0.25em]">Notifications</p>
+                    <h3 className="text-lg font-display font-black italic text-slate-900 mt-1">消息中心</h3>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={markAllNotificationsRead}
+                      className="w-10 h-10 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center active:scale-95"
+                      aria-label="全部已读"
+                    >
+                      <CheckCheck className="w-4 h-4 text-slate-500" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNotificationsOpen(false)}
+                      className="w-10 h-10 rounded-2xl bg-slate-900 text-white shadow-sm flex items-center justify-center active:scale-95"
+                      aria-label="关闭"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-3 max-h-[60vh] overflow-y-auto no-scrollbar">
+                  {notifications.map(notification => {
+                    const Icon = notificationIcon(notification.type);
+
+                    return (
+                      <button
+                        type="button"
+                        key={notification.id}
+                        onClick={() => openNotification(notification.id, notification.type)}
+                        className="w-full rounded-[1.5rem] bg-white border border-slate-100 p-4 text-left shadow-sm active:scale-[0.99] transition-all"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className={`w-10 h-10 rounded-2xl flex items-center justify-center border ${notification.read ? 'bg-slate-50 border-slate-100 text-slate-400' : 'bg-racing-red/5 border-racing-red/10 text-racing-red'}`}>
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-start justify-between gap-3">
+                              <h4 className="text-[12px] font-black text-slate-900 leading-snug">{notification.title}</h4>
+                              {!notification.read && <span className="mt-1 w-2 h-2 rounded-full bg-racing-red flex-none" />}
+                            </div>
+                            <p className="mt-1 text-[11px] font-bold text-slate-500 leading-relaxed">{notification.message}</p>
+                            <p className="mt-2 text-[9px] font-black text-slate-400 uppercase tracking-widest">{notification.time}</p>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       <main className="flex-1 pb-28 relative">
         <AnimatePresence mode="wait">
@@ -64,9 +181,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
               return (
                 <button
+                  type="button"
                   key={tab.id}
                   onClick={() => setActiveView('focus')}
                   aria-label="主关注"
+                  aria-current={isActive ? 'page' : undefined}
                   className="h-12 w-12 flex items-center justify-center transition-colors"
                 >
                   <div className={`w-11 h-11 rounded-2xl flex items-center justify-center border transition-colors ${isActive ? 'bg-racing-red/10 border-racing-red shadow-[0_0_0_3px_rgba(225,29,72,0.08)]' : 'bg-white/40 border-transparent'}`}>
@@ -81,8 +200,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
             return (
               <button
+                type="button"
                 key={tab.id}
                 onClick={() => setActiveView(tab.id)}
+                aria-label={tab.label}
+                aria-current={isActive ? 'page' : undefined}
                 className="h-12 w-12 flex flex-col items-center justify-center gap-1 transition-colors"
               >
                 <div className={`transition-colors duration-200 ${isActive ? 'text-racing-red' : 'text-slate-400'}`}>
